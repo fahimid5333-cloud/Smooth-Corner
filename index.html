@@ -1,0 +1,216 @@
+;<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smooth Corner – Round Image Corners Online</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Smooth Corner lets you round image corners online instantly. Upload image, adjust radius, and download for free. Fast, mobile-friendly & secure.">
+  <meta name="keywords" content="round image corners, smooth corner, image corner rounder, photo editor online">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff2fd3, #7b2ff7, #00c6ff);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== Banner Ad ===== */
+    .ad-banner {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: #000;
+      text-align: center;
+      z-index: 999;
+    }
+
+    /* ===== Main Card ===== */
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2fd3, #7b2ff7);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .preview-box {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    canvas {
+      max-width: 100%;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .slider {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+
+    footer {
+      margin-bottom: 20px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top Banner Ad (Always Visible) ===== -->
+  <div class="ad-banner">
+    <script>
+      atOptions = {
+        'key' : 'baa5f2899513ee38998bfdfde523ea0e',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script src="https://www.highperformanceformat.com/baa5f2899513ee38998bfdfde523ea0e/invoke.js"></script>
+  </div>
+
+  <div class="container">
+    <h1>Smooth Corner</h1>
+    <p>Round image corners online instantly</p>
+
+    <label class="btn">
+      Upload Image
+      <input type="file" id="imageInput" accept="image/*">
+    </label>
+
+    <input type="range" min="0" max="100" value="30" class="slider" id="radiusRange">
+
+    <div class="preview-box">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <button class="btn download-btn" id="downloadBtn">Download Image</button>
+  </div>
+
+  <footer>
+    © 2026 Smooth Corner
+  </footer>
+
+  <script>
+    const imageInput = document.getElementById('imageInput');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const radiusRange = document.getElementById('radiusRange');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let img = new Image();
+
+    function drawRoundedImage(radius) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(canvas.width - radius, 0);
+      ctx.quadraticCurveTo(canvas.width, 0, canvas.width, radius);
+      ctx.lineTo(canvas.width, canvas.height - radius);
+      ctx.quadraticCurveTo(canvas.width, canvas.height, canvas.width - radius, canvas.height);
+      ctx.lineTo(radius, canvas.height);
+      ctx.quadraticCurveTo(0, canvas.height, 0, canvas.height - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
+
+    imageInput.addEventListener('change', e => {
+      // Smartlink on upload
+      window.open("https://www.effectivegatecpm.com/tsbbeska0k?key=ca15f583f5f5a28d04a952e1c38338a6", "_blank");
+
+      const file = e.target.files[0];
+      if (!file) return;
+
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        drawRoundedImage(radiusRange.value);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    radiusRange.addEventListener('input', () => {
+      if (img.src) drawRoundedImage(radiusRange.value);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      // Smartlink on download
+      window.open("https://www.effectivegatecpm.com/tsbbeska0k?key=ca15f583f5f5a28d04a952e1c38338a6", "_blank");
+
+      const link = document.createElement('a');
+      link.download = 'smooth-corner.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  </script>
+
+</body>
+</html>
